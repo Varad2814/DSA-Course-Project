@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Navigator — Interactive Graph &amp; Routing Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true">CN</div>
+      <div>
+        <h1>Campus Navigator</h1>
+        <p class="subtitle">Graph • BFS • DFS • Dijkstra • TSP • Tarjan • Kruskal</p>
+      </div>
+    </div>
+    <div class="topbar-stats" id="topStats" aria-live="polite">
+      <span class="stat-pill">Locations: <strong id="statLocs">0</strong></span>
+      <span class="stat-pill">Paths: <strong id="statPaths">0</strong></span>
+      <span class="stat-pill stat-warn">Blocked: <strong id="statBlocked">0</strong></span>
+    </div>
+    <div class="topbar-actions">
+      <div id="loadingIndicator" class="loading-pill hidden" aria-live="polite">Working…</div>
+      <button type="button" id="btnHelp" class="btn btn-ghost" title="Keyboard &amp; canvas tips">Tips</button>
+      <button type="button" id="btnTheme" class="btn btn-ghost" aria-label="Toggle light or dark theme">Light Mode</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" aria-label="Navigation Controls">
+      <nav class="tab-bar" role="tablist" aria-label="Features">
+        <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="route">Route</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="visualiser">Visualiser</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="trip">Trip</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="nearest">Nearest</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="analytics">Analytics</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="matrix">Matrix</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="edit">Edit &amp; I/O</button>
+      </nav>
+
+      <div class="sidebar-body">
+        <!-- Route Tab -->
+        <section class="tab-panel active" id="panel-route" role="tabpanel">
+          <div class="card">
+            <h2>Find Route (A → B)</h2>
+            <div class="field">
+              <label for="routeFromInput">From</label>
+              <div class="autocomplete-wrap" data-picker="routeFrom">
+                <input id="routeFromInput" type="text" autocomplete="off" placeholder="Search name or [id]…" />
+                <div class="ac-dropdown hidden" id="routeFromDrop" role="listbox"></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="routeToInput">To</label>
+              <div class="autocomplete-wrap" data-picker="routeTo">
+                <input id="routeToInput" type="text" autocomplete="off" placeholder="Search name or [id]…" />
+                <div class="ac-dropdown hidden" id="routeToDrop" role="listbox"></div>
+              </div>
+            </div>
+            <div class="row-actions">
+              <button type="button" id="btnSwapRoute" class="btn btn-secondary">Swap</button>
+              <button type="button" id="btnFindRoute" class="btn btn-primary grow">Find Route</button>
+            </div>
+          </div>
+
+          <div id="routeResults" class="results-stack">
+            <div class="empty-state">Pick From and To locations (or click two nodes on the map) to compare Dijkstra, BFS, DFS, and all simple routes.</div>
+          </div>
+        </section>
+
+        <!-- Visualiser Tab -->
+        <section class="tab-panel" id="panel-visualiser" role="tabpanel">
+          <div class="card">
+            <h2>Algorithm Visualiser</h2>
+            <div class="field">
+              <label for="visAlgo">Algorithm</label>
+              <select id="visAlgo">
+                <option value="bfs">BFS (Queue — level by level)</option>
+                <option value="dfs">DFS (Recursive vs Iterative Stack)</option>
+                <option value="dijkstra">Dijkstra (MinHeap shortest path)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="visStartInput">Start Location</label>
+              <div class="autocomplete-wrap" data-picker="visStart">
+                <input id="visStartInput" type="text" autocomplete="off" placeholder="Search start location…" />
+                <div class="ac-dropdown hidden" id="visStartDrop" role="listbox"></div>
+              </div>
+            </div>
+            <div class="field hidden" id="visEndField">
+              <label for="visEndInput">Target Location (for Dijkstra route)</label>
+              <div class="autocomplete-wrap" data-picker="visEnd">
+                <input id="visEndInput" type="text" autocomplete="off" placeholder="Search target location…" />
+                <div class="ac-dropdown hidden" id="visEndDrop" role="listbox"></div>
+              </div>
+            </div>
+            <button type="button" id="btnVisLoad" class="btn btn-primary full">Run &amp; Load Trace</button>
+          </div>
+
+          <div class="card" id="visControlsCard">
+            <div class="vis-header">
+              <h3>Playback</h3>
+              <span id="visStepBadge" class="badge">Step 0 / 0</span>
+            </div>
+            <div class="row-actions">
+              <button type="button" id="btnVisPrev" class="btn btn-secondary" disabled>Prev</button>
+              <button type="button" id="btnVisPlay" class="btn btn-primary grow" disabled>Play</button>
+              <button type="button" id="btnVisNext" class="btn btn-secondary" disabled>Next</button>
+              <button type="button" id="btnVisReset" class="btn btn-ghost" disabled>Reset</button>
+            </div>
+            <div class="field mt-sm">
+              <label for="visSpeed">Step Speed: <span id="visSpeedLabel">450 ms</span></label>
+              <input id="visSpeed" type="range" min="100" max="1500" step="50" value="450" />
+            </div>
+          </div>
+
+          <div id="visSummary" class="results-stack">
+            <div class="empty-state">Load a BFS, DFS, or Dijkstra trace to step through the algorithm visually on the map.</div>
+          </div>
+        </section>
+
+        <!-- Trip Planner Tab -->
+        <section class="tab-panel" id="panel-trip" role="tabpanel">
+          <div class="card">
+            <h2>Multi-Stop Trip Planner (Held–Karp TSP)</h2>
+            <div class="field">
+              <label for="tripStartInput">Start Location</label>
+              <div class="autocomplete-wrap" data-picker="tripStart">
+                <input id="tripStartInput" type="text" autocomplete="off" placeholder="Search start location…" />
+                <div class="ac-dropdown hidden" id="tripStartDrop" role="listbox"></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="tripAddStopInput">Add Stop (max 12)</label>
+              <div class="row-actions">
+                <div class="autocomplete-wrap grow" data-picker="tripStop">
+                  <input id="tripAddStopInput" type="text" autocomplete="off" placeholder="Search stop to add…" />
+                  <div class="ac-dropdown hidden" id="tripStopDrop" role="listbox"></div>
+                </div>
+                <button type="button" id="btnTripAddStop" class="btn btn-secondary">Add</button>
+              </div>
+            </div>
+            <div class="field">
+              <div class="label-row">
+                <span>Stops (drag to reorder)</span>
+                <button type="button" id="btnTripClearStops" class="link-btn">Clear</button>
+              </div>
+              <ul id="tripStopsList" class="sortable-list" aria-label="Trip stops"></ul>
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="tripReturn" checked />
+              <span>Return to start location</span>
+            </label>
+            <button type="button" id="btnPlanTrip" class="btn btn-primary full mt-sm">Optimise Trip</button>
+          </div>
+
+          <div id="tripResults" class="results-stack">
+            <div class="empty-state">Choose a start and up to 12 stops to compute the minimum-distance tour.</div>
+          </div>
+        </section>
+
+        <!-- Nearest Tab -->
+        <section class="tab-panel" id="panel-nearest" role="tabpanel">
+          <div class="card">
+            <h2>Nearest Facility</h2>
+            <div class="field">
+              <label for="nearestFromInput">I am at</label>
+              <div class="autocomplete-wrap" data-picker="nearestFrom">
+                <input id="nearestFromInput" type="text" autocomplete="off" placeholder="Search location…" />
+                <div class="ac-dropdown hidden" id="nearestFromDrop" role="listbox"></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="nearestCategory">Category</label>
+              <select id="nearestCategory"></select>
+            </div>
+            <button type="button" id="btnFindNearest" class="btn btn-primary full">Find Nearest 3</button>
+          </div>
+
+          <div id="nearestResults" class="results-stack">
+            <div class="empty-state">Pick your current location and target facility category.</div>
+          </div>
+        </section>
+
+        <!-- Analytics Tab -->
+        <section class="tab-panel" id="panel-analytics" role="tabpanel">
+          <div class="card">
+            <h2>Campus Analytics</h2>
+            <div class="row-actions">
+              <button type="button" id="btnRefreshAnalytics" class="btn btn-primary grow">Compute Analytics</button>
+            </div>
+            <div class="toggle-group mt-sm">
+              <label class="checkbox-row">
+                <input type="checkbox" id="chkOverlayBridges" />
+                <span>Highlight Bridges &amp; Articulation Points</span>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="chkOverlayMst" />
+                <span>Show Kruskal MST Overlay</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="analyticsResults" class="results-stack">
+            <div class="empty-state">Click Compute Analytics to inspect graph connectivity, bridges, articulation points, and Kruskal's MST.</div>
+          </div>
+        </section>
+
+        <!-- Matrix Tab -->
+        <section class="tab-panel" id="panel-matrix" role="tabpanel">
+          <div class="card">
+            <h2>All-Pairs &amp; Adjacency Matrix</h2>
+            <div class="row-actions">
+              <button type="button" id="btnRefreshMatrix" class="btn btn-primary grow">Load Matrix</button>
+              <select id="matrixMode" aria-label="Matrix mode">
+                <option value="allpairs">Floyd–Warshall Heatmap</option>
+                <option value="direct">Direct Adjacency</option>
+              </select>
+            </div>
+          </div>
+          <div id="matrixResults" class="card matrix-card">
+            <div class="empty-state">Click Load Matrix to view the all-pairs shortest distance heatmap.</div>
+          </div>
+        </section>
+
+        <!-- Edit & I/O Tab -->
+        <section class="tab-panel" id="panel-edit" role="tabpanel">
+          <div class="card">
+            <h2>Add Location</h2>
+            <div class="field">
+              <label for="addLocName">Name</label>
+              <input id="addLocName" type="text" placeholder="e.g. Robotics Lab" />
+            </div>
+            <div class="field">
+              <label for="addLocKind">Category</label>
+              <select id="addLocKind">
+                <option value="Academic">Academic</option>
+                <option value="Food">Food</option>
+                <option value="Hostel">Hostel</option>
+                <option value="Sports">Sports</option>
+                <option value="Medical">Medical</option>
+                <option value="Parking">Parking</option>
+                <option value="Admin">Admin</option>
+                <option value="Gate">Gate</option>
+                <option value="General">General</option>
+              </select>
+            </div>
+            <div class="row-actions">
+              <div class="field grow">
+                <label for="addLocX">X (0..1, opt)</label>
+                <input id="addLocX" type="number" step="0.01" min="0" max="1" placeholder="auto" />
+              </div>
+              <div class="field grow">
+                <label for="addLocY">Y (0..1, opt)</label>
+                <input id="addLocY" type="number" step="0.01" min="0" max="1" placeholder="auto" />
+              </div>
+            </div>
+            <div class="row-actions">
+              <button type="button" id="btnPlaceOnMap" class="btn btn-secondary">Pick XY on Map</button>
+              <button type="button" id="btnAddLocation" class="btn btn-primary grow">Add Location</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Manage Paths</h2>
+            <div class="field">
+              <label for="pathAInput">Location A</label>
+              <div class="autocomplete-wrap" data-picker="pathA">
+                <input id="pathAInput" type="text" autocomplete="off" placeholder="Search endpoint A…" />
+                <div class="ac-dropdown hidden" id="pathADrop" role="listbox"></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="pathBInput">Location B</label>
+              <div class="autocomplete-wrap" data-picker="pathB">
+                <input id="pathBInput" type="text" autocomplete="off" placeholder="Search endpoint B…" />
+                <div class="ac-dropdown hidden" id="pathBDrop" role="listbox"></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="pathWeight">Distance (metres)</label>
+              <input id="pathWeight" type="number" min="1" step="1" placeholder="120" />
+            </div>
+            <div class="row-actions">
+              <button type="button" id="btnAddPath" class="btn btn-primary grow">Add / Update</button>
+              <button type="button" id="btnToggleBlock" class="btn btn-secondary">Block / Open</button>
+              <button type="button" id="btnDeletePath" class="btn btn-danger">Remove</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Remove Location</h2>
+            <div class="field">
+              <label for="delLocInput">Location to Remove</label>
+              <div class="autocomplete-wrap" data-picker="delLoc">
+                <input id="delLocInput" type="text" autocomplete="off" placeholder="Search location…" />
+                <div class="ac-dropdown hidden" id="delLocDrop" role="listbox"></div>
+              </div>
+            </div>
+            <button type="button" id="btnDeleteLocation" class="btn btn-danger full">Remove Location</button>
+          </div>
+
+          <div class="card">
+            <h2>Save, Load, Export &amp; Background Map</h2>
+            <div class="field">
+              <label for="ioFilename">Filename (stored in <code>data/</code>)</label>
+              <input id="ioFilename" type="text" value="campus.txt" placeholder="campus.txt" />
+            </div>
+            <div class="row-actions">
+              <button type="button" id="btnSaveFile" class="btn btn-secondary grow">Save</button>
+              <button type="button" id="btnLoadFile" class="btn btn-secondary grow">Load</button>
+            </div>
+            <div class="row-actions mt-sm">
+              <button type="button" id="btnExportDot" class="btn btn-secondary grow">Export .dot</button>
+              <button type="button" id="btnResetDefault" class="btn btn-danger grow">Reset Default</button>
+            </div>
+            <hr class="divider" />
+            <div class="field">
+              <label for="bgImageInput">Optional Campus Map Image Overlay</label>
+              <input id="bgImageInput" type="file" accept="image/*" />
+            </div>
+            <div class="row-actions">
+              <label class="field grow">
+                <span>Opacity</span>
+                <input id="bgOpacity" type="range" min="0.1" max="1" step="0.05" value="0.45" />
+              </label>
+              <button type="button" id="btnClearBg" class="btn btn-ghost">Clear Image</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Main Map + Bottom Drawer -->
+    <section class="main-stage">
+      <div class="canvas-shell">
+        <div class="canvas-toolbar">
+          <div class="legend" id="categoryLegend" aria-label="Category color legend"></div>
+          <div class="canvas-hint" id="canvasHint">
+            Drag nodes to move • Click node to inspect • Click edge to block/unblock
+          </div>
+        </div>
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="mapCanvas" aria-label="Interactive Campus Graph Map" tabindex="0"></canvas>
+          <div id="nodePopover" class="node-popover hidden" role="dialog" aria-label="Selected Location Actions"></div>
+        </div>
+      </div>
+
+      <section class="bottom-drawer" aria-label="Execution Log and Turn-by-Turn Details">
+        <div class="drawer-header">
+          <div class="drawer-tabs">
+            <span class="drawer-title" id="drawerTitle">Turn-by-Turn &amp; Step Log</span>
+            <span class="badge" id="drawerBadge">Ready</span>
+          </div>
+          <button type="button" id="btnToggleDrawer" class="btn btn-ghost btn-sm">Collapse</button>
+        </div>
+        <div class="drawer-body" id="drawerBody">
+          <div class="empty-state">Run a route, visualiser trace, or trip plan to view live step logs, distance tables, and turn-by-turn directions.</div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Tips / Help Modal -->
+  <div id="helpModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="helpTitle">Campus Navigator Controls</h2>
+        <button type="button" id="btnCloseHelp" class="btn btn-ghost btn-sm" aria-label="Close dialog">Esc</button>
+      </div>
+      <ul class="tips-list">
+        <li><strong>Drag any node</strong> to reposition it; coordinates are persisted automatically via <code>PATCH /api/location/:id</code>.</li>
+        <li><strong>Click a node</strong> to set it as Route From/To, add it as a Trip stop, start BFS/DFS, or rename/delete it.</li>
+        <li><strong>Click any path edge</strong> to toggle its blocked state (construction/waterlogging) in real time.</li>
+        <li><strong>Upload a campus image</strong> in <em>Edit &amp; I/O</em> and click <em>Pick XY on Map</em> to trace nodes onto your real campus map.</li>
+        <li><strong>Keyboard:</strong> <code>Esc</code> closes dialogs, dropdowns, and node popovers.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="app.js"></script>
+</body>
+</html>

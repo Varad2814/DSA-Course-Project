@@ -1,0 +1,355 @@
+[36m[1m[0m[36m[1m
+   ╔═══════════════════════════════════════════════════════════╗
+   ║   🗺️   C A M P U S   N A V I G A T O R                      ║
+   ║   Graph • BFS • DFS • Dijkstra • TSP • Tarjan • Kruskal   ║
+   ╚═══════════════════════════════════════════════════════════╝[0m
+
+[2m  ─────────────────────────────────────────────────────────────[0m
+  [2mLocations: 12   Paths: 16   Blocked: 0   Animation: on[0m
+
+   [1m 1[0m  Add location            [1m 2[0m  Add / update path
+   [1m 3[0m  Display graph           [1m 4[0m  Matrix + all-pairs table
+   [1m 5[0m  BFS                     [1m 6[0m  DFS
+   [1m 7[0m  Find path (A → B)       [1m 8[0m  Multi-stop trip planner
+   [1m 9[0m  Nearest facility        [1m10[0m  Block / unblock path
+   [1m11[0m  Remove location / path  [1m12[0m  Campus analytics
+   [1m13[0m  Save / Load file        [1m14[0m  Export Graphviz (.dot)
+   [1m15[0m  Auto demo               [1m16[0m  Reset to default campus
+   [1m17[0m  Toggle animation        [1m 0[0m  Exit
+[2m  (type a location by name, part of a name, or its [id])[0m
+
+  ➤ Choose:   Animation OFF
+
+[2m  ─────────────────────────────────────────────────────────────[0m
+  [2mLocations: 12   Paths: 16   Blocked: 0   Animation: off[0m
+
+   [1m 1[0m  Add location            [1m 2[0m  Add / update path
+   [1m 3[0m  Display graph           [1m 4[0m  Matrix + all-pairs table
+   [1m 5[0m  BFS                     [1m 6[0m  DFS
+   [1m 7[0m  Find path (A → B)       [1m 8[0m  Multi-stop trip planner
+   [1m 9[0m  Nearest facility        [1m10[0m  Block / unblock path
+   [1m11[0m  Remove location / path  [1m12[0m  Campus analytics
+   [1m13[0m  Save / Load file        [1m14[0m  Export Graphviz (.dot)
+   [1m15[0m  Auto demo               [1m16[0m  Reset to default campus
+   [1m17[0m  Toggle animation        [1m 0[0m  Exit
+[2m  (type a location by name, part of a name, or its [id])[0m
+
+  ➤ Choose:   From:   To: 
+[1m[36m  ══ ROUTE: Main Gate  →  Sports Ground ══[0m
+
+  [1m[32m★ SHORTEST DISTANCE  (Dijkstra + min-heap)[0m
+     Main Gate → Canteen → Mess → Sports Ground
+     [2m480 m  |  3 hop(s)  |  walk ≈ 6.0 min[0m
+
+  [1m[36m◆ FEWEST HOPS  (BFS)[0m
+     Main Gate → Canteen → Hostel → Sports Ground
+     [2m620 m  |  3 hop(s)  |  walk ≈ 7.8 min[0m
+
+  [1m[33m◇ FIRST ROUTE FOUND  (DFS - not optimal!)[0m
+     Main Gate → Canteen → Library → Admin Block → Auditorium → Sports Ground
+     [2m680 m  |  5 hop(s)  |  walk ≈ 8.5 min[0m
+
+  [1m[35mALL simple routes (backtracking): 16 found[0m
+     #1    480 m  [2mMain Gate → Canteen → Mess → Sports Ground[0m
+     #2    600 m  [2mMain Gate → Canteen → Mess → Hostel → Sports Ground[0m
+     #3    620 m  [2mMain Gate → Canteen → Hostel → Sports Ground[0m
+     #4    620 m  [2mMain Gate → Canteen → Hostel → Mess → Sports Ground[0m
+     #5    630 m  [2mMain Gate → Lab Complex → Admin Block → Auditorium → Sports Ground[0m
+     [2m... and 11 more[0m
+
+  [1mTurn-by-turn (shortest route):[0m
+     1. Walk 150 m from Main Gate to [1mCanteen[0m
+     2. Walk 170 m from Canteen to [1mMess[0m
+     3. Walk 160 m from Mess to [1mSports Ground[0m
+     [32m🏁 Arrived at Sports Ground[0m
+
+[2m  ─────────────────────────────────────────────────────────────[0m
+  [2mLocations: 12   Paths: 16   Blocked: 0   Animation: off[0m
+
+   [1m 1[0m  Add location            [1m 2[0m  Add / update path
+   [1m 3[0m  Display graph           [1m 4[0m  Matrix + all-pairs table
+   [1m 5[0m  BFS                     [1m 6[0m  DFS
+   [1m 7[0m  Find path (A → B)       [1m 8[0m  Multi-stop trip planner
+   [1m 9[0m  Nearest facility        [1m10[0m  Block / unblock path
+   [1m11[0m  Remove location / path  [1m12[0m  Campus analytics
+   [1m13[0m  Save / Load file        [1m14[0m  Export Graphviz (.dot)
+   [1m15[0m  Auto demo               [1m16[0m  Reset to default campus
+   [1m17[0m  Toggle animation        [1m 0[0m  Exit
+[2m  (type a location by name, part of a name, or its [id])[0m
+
+  ➤ Choose:   Start at: [2m  Enter stops one per line (empty line to finish, max 12).[0m
+  Stop #1:   Stop #2:   Stop #3:   Stop #4:   Stop #5:   Stop #6:   Return to start? (y/n): 
+[1m[36m  ══ TRIP PLANNER  (Held–Karp bitmask DP) ══[0m
+
+  [1mVisit order: [0mMain Gate → Medical Centre → Hostel → Sports Ground → Library → Innovation Hub → Main Gate
+
+   Leg 1: Main Gate → Parking → Medical Centre[2m  (180 m)[0m
+   Leg 2: Medical Centre → Parking → Main Gate → Canteen → Mess → Hostel[2m  (560 m)[0m
+   Leg 3: Hostel → Sports Ground[2m  (220 m)[0m
+   Leg 4: Sports Ground → Auditorium → Admin Block → Library[2m  (410 m)[0m
+   Leg 5: Library → Innovation Hub[2m  (130 m)[0m
+   Leg 6: Innovation Hub → Lab Complex → Main Gate[2m  (300 m)[0m
+
+  [1m[32mTotal: 1800 m  (walk ≈ 22.5 min)[0m
+  [36mYou'd walk 2140 m in the order you typed. Optimised route saves 340 m (15%).[0m
+
+[2m  ─────────────────────────────────────────────────────────────[0m
+  [2mLocations: 12   Paths: 16   Blocked: 0   Animation: off[0m
+
+   [1m 1[0m  Add location            [1m 2[0m  Add / update path
+   [1m 3[0m  Display graph           [1m 4[0m  Matrix + all-pairs table
+   [1m 5[0m  BFS                     [1m 6[0m  DFS
+   [1m 7[0m  Find path (A → B)       [1m 8[0m  Multi-stop trip planner
+   [1m 9[0m  Nearest facility        [1m10[0m  Block / unblock path
+   [1m11[0m  Remove location / path  [1m12[0m  Campus analytics
+   [1m13[0m  Save / Load file        [1m14[0m  Export Graphviz (.dot)
+   [1m15[0m  Auto demo               [1m16[0m  Reset to default campus
+   [1m17[0m  Toggle animation        [1m 0[0m  Exit
+[2m  (type a location by name, part of a name, or its [id])[0m
+
+  ➤ Choose: 
+[1m[36m  ══ CAMPUS ANALYTICS ══[0m
+
+  [1mLocations: [0m12   [1mPaths: [0m16   [1mBlocked: [0m0
+  [1mDensity: [0m0.24   [1mAvg degree: [0m2.67
+  [1mBusiest hub: [0mCanteen (4 paths)
+  [1mConnected components: [0m1  [32m✔ whole campus is connected[0m
+  [1mIndependent cycles (loops): [0m5  (graph contains cycles)
+
+  [1m[31mCritical paths (bridges): closing any of these disconnects part of campus[0m
+     ✖ Parking — Medical Centre[2m  (100 m)[0m
+     ✖ Main Gate — Parking[2m  (80 m)[0m
+  [1m[31mCritical locations (articulation points):[0m
+     ⚠ Main Gate
+     ⚠ Parking
+
+  [1m[34mMinimum spanning tree (Kruskal) - cheapest set of paths keeping everything connected[0m
+     Hostel — Mess[2m  (60 m)[0m
+     Main Gate — Parking[2m  (80 m)[0m
+     Admin Block — Library[2m  (90 m)[0m
+     Lab Complex — Innovation Hub[2m  (100 m)[0m
+     Medical Centre — Parking[2m  (100 m)[0m
+     Admin Block — Lab Complex[2m  (110 m)[0m
+     Library — Canteen[2m  (120 m)[0m
+     Admin Block — Auditorium[2m  (140 m)[0m
+     Main Gate — Canteen[2m  (150 m)[0m
+     Sports Ground — Mess[2m  (160 m)[0m
+     Canteen — Mess[2m  (170 m)[0m
+     [1mMST length: 1280 m[0m out of 2260 m total (980 m is redundant, but useful for shortcuts)
+
+[2m  ─────────────────────────────────────────────────────────────[0m
+  [2mLocations: 12   Paths: 16   Blocked: 0   Animation: off[0m
+
+   [1m 1[0m  Add location            [1m 2[0m  Add / update path
+   [1m 3[0m  Display graph           [1m 4[0m  Matrix + all-pairs table
+   [1m 5[0m  BFS                     [1m 6[0m  DFS
+   [1m 7[0m  Find path (A → B)       [1m 8[0m  Multi-stop trip planner
+   [1m 9[0m  Nearest facility        [1m10[0m  Block / unblock path
+   [1m11[0m  Remove location / path  [1m12[0m  Campus analytics
+   [1m13[0m  Save / Load file        [1m14[0m  Export Graphviz (.dot)
+   [1m15[0m  Auto demo               [1m16[0m  Reset to default campus
+   [1m17[0m  Toggle animation        [1m 0[0m  Exit
+[2m  (type a location by name, part of a name, or its [id])[0m
+
+  ➤ Choose: 
+[1m[36m  ══ ADJACENCY MATRIX (direct paths, metres) ══[0m
+
+          0    1    2    3    4    5    6    7    8    9   10   11
+    0 [2m    0[0m[2m    .[0m[2m    .[0m[32m  150[0m[32m  200[0m[2m    .[0m[2m    .[0m[2m    .[0m[2m    .[0m[32m   80[0m[2m    .[0m[2m    .[0m
+    1 [2m    .[0m[2m    0[0m[32m   90[0m[2m    .[0m[32m  110[0m[32m  140[0m[2m    .[0m[2m    .[0m[2m    .[0m[2m    .[0m[2m    .[0m[2m    .[0m
+    2 [2m    .[0m[32m   90[0m[2m    0[0m[32m  120[0m[2m    .[0m[2m    .[0m[2m    .[0m[2m    .[0m[2m    .[0m[2m    .[0m[32m  130[0m[2m    .[0m
+    3 [32m  150[0m[2m    .[0m[32m  120[0m[2m    0[0m[2m    .[0m[2m    .[0m[32m  250[0m[2m    .[0m[2m    .[0m[2m    .[0m[2m    .[0m[32m  170[0m
+    4 [32m  200[0m[32m  110[0m[2m    .[0m[2m    .[0m[2m    0[0m[2m    .[0m[2m    .[0m[2m    .[0m[2m    .[0m[2m    .[0m[32m  100[0m[2m    .[0m
+    5 [2m    .[0m[32m  140[0m[2m    .[0m[2m    .[0m[2m    .[0m[2m    0[0m[2m    .[0m[32m  180[0m[2m    .[0m[2m    .[0m[2m    .[0m[2m    .[0m
+    6 [2m    .[0m[2m    .[0m[2m    .[0m[32m  250[0m[2m    .[0m[2m    .[0m[2m    0[0m[32m  220[0m[2m    .[0m[2m    .[0m[2m    .[0m[32m   60[0m
+    7 [2m    .[0m[2m    .[0m[2m    .[0m[2m    .[0m[2m    .[0m[32m  180[0m[32m  220[0m[2m    0[0m[2m    .[0m[2m    .[0m[2m    .[0m[32m  160[0m
+    8 [2m    .[0m[2m    .[0m[2m    .[0m[2m    .[0m[2m    .[0m[2m    .[0m[2m    .[0m[2m    .[0m[2m    0[0m[32m  100[0m[2m    .[0m[2m    .[0m
+    9 [32m   80[0m[2m    .[0m[2m    .[0m[2m    .[0m[2m    .[0m[2m    .[0m[2m    .[0m[2m    .[0m[32m  100[0m[2m    0[0m[2m    .[0m[2m    .[0m
+   10 [2m    .[0m[2m    .[0m[32m  130[0m[2m    .[0m[32m  100[0m[2m    .[0m[2m    .[0m[2m    .[0m[2m    .[0m[2m    .[0m[2m    0[0m[2m    .[0m
+   11 [2m    .[0m[2m    .[0m[2m    .[0m[32m  170[0m[2m    .[0m[2m    .[0m[32m   60[0m[32m  160[0m[2m    .[0m[2m    .[0m[2m    .[0m[2m    0[0m
+
+[1m[36m  ══ ALL-PAIRS SHORTEST DISTANCES  (Floyd–Warshall, metres) ══[0m
+
+          0    1    2    3    4    5    6    7    8    9   10   11
+    0     0  310  270  150  200  450  380  480  180   80  300  320  [2mMain Gate[0m
+    1   310    0   90  210  110  140  440  320  490  390  210  380  [2mAdmin Block[0m
+    2   270   90    0  120  200  230  350  410  450  350  130  290  [2mLibrary[0m
+    3   150  210  120    0  320  350  230  330  330  230  250  170  [2mCanteen[0m
+    4   200  110  200  320    0  250  550  430  380  280  100  490  [2mLab Complex[0m
+    5   450  140  230  350  250    0  400  180  630  530  350  340  [2mAuditorium[0m
+    6   380  440  350  230  550  400    0  220  560  460  480   60  [2mHostel[0m
+    7   480  320  410  330  430  180  220    0  660  560  530  160  [2mSports Ground[0m
+    8   180  490  450  330  380  630  560  660    0  100  480  500  [2mMedical Centre[0m
+    9    80  390  350  230  280  530  460  560  100    0  380  400  [2mParking[0m
+   10   300  210  130  250  100  350  480  530  480  380    0  420  [2mInnovation Hub[0m
+   11   320  380  290  170  490  340   60  160  500  400  420    0  [2mMess[0m
+
+[2m  ─────────────────────────────────────────────────────────────[0m
+  [2mLocations: 12   Paths: 16   Blocked: 0   Animation: off[0m
+
+   [1m 1[0m  Add location            [1m 2[0m  Add / update path
+   [1m 3[0m  Display graph           [1m 4[0m  Matrix + all-pairs table
+   [1m 5[0m  BFS                     [1m 6[0m  DFS
+   [1m 7[0m  Find path (A → B)       [1m 8[0m  Multi-stop trip planner
+   [1m 9[0m  Nearest facility        [1m10[0m  Block / unblock path
+   [1m11[0m  Remove location / path  [1m12[0m  Campus analytics
+   [1m13[0m  Save / Load file        [1m14[0m  Export Graphviz (.dot)
+   [1m15[0m  Auto demo               [1m16[0m  Reset to default campus
+   [1m17[0m  Toggle animation        [1m 0[0m  Exit
+[2m  (type a location by name, part of a name, or its [id])[0m
+
+  ➤ Choose: 
+[1m[36m  ══ CAMPUS GRAPH  (array of linked lists) ══[0m
+
+  [1m[ 0] Main Gate         [0m[2mGate     [0m [32m──▶[0m [Canteen | 150m] [32m──▶[0m [Lab Complex | 200m] [32m──▶[0m [Parking | 80m] [2m──▶ NULL[0m
+  [1m[ 1] Admin Block       [0m[2mAdmin    [0m [32m──▶[0m [Library | 90m] [32m──▶[0m [Lab Complex | 110m] [32m──▶[0m [Auditorium | 140m] [2m──▶ NULL[0m
+  [1m[ 2] Library           [0m[2mAcademic [0m [32m──▶[0m [Canteen | 120m] [32m──▶[0m [Admin Block | 90m] [32m──▶[0m [Innovation Hub | 130m] [2m──▶ NULL[0m
+  [1m[ 3] Canteen           [0m[2mFood     [0m [32m──▶[0m [Library | 120m] [32m──▶[0m [Main Gate | 150m] [32m──▶[0m [Hostel | 250m] [32m──▶[0m [Mess | 170m] [2m──▶ NULL[0m
+  [1m[ 4] Lab Complex       [0m[2mAcademic [0m [32m──▶[0m [Admin Block | 110m] [32m──▶[0m [Main Gate | 200m] [32m──▶[0m [Innovation Hub | 100m] [2m──▶ NULL[0m
+  [1m[ 5] Auditorium        [0m[2mAcademic [0m [32m──▶[0m [Admin Block | 140m] [32m──▶[0m [Sports Ground | 180m] [2m──▶ NULL[0m
+  [1m[ 6] Hostel            [0m[2mHostel   [0m [32m──▶[0m [Canteen | 250m] [32m──▶[0m [Mess | 60m] [32m──▶[0m [Sports Ground | 220m] [2m──▶ NULL[0m
+  [1m[ 7] Sports Ground     [0m[2mSports   [0m [32m──▶[0m [Auditorium | 180m] [32m──▶[0m [Mess | 160m] [32m──▶[0m [Hostel | 220m] [2m──▶ NULL[0m
+  [1m[ 8] Medical Centre    [0m[2mMedical  [0m [32m──▶[0m [Parking | 100m] [2m──▶ NULL[0m
+  [1m[ 9] Parking           [0m[2mParking  [0m [32m──▶[0m [Main Gate | 80m] [32m──▶[0m [Medical Centre | 100m] [2m──▶ NULL[0m
+  [1m[10] Innovation Hub    [0m[2mAcademic [0m [32m──▶[0m [Library | 130m] [32m──▶[0m [Lab Complex | 100m] [2m──▶ NULL[0m
+  [1m[11] Mess              [0m[2mFood     [0m [32m──▶[0m [Hostel | 60m] [32m──▶[0m [Sports Ground | 160m] [32m──▶[0m [Canteen | 170m] [2m──▶ NULL[0m
+
+  [2mV = 12, E = 16, blocked paths = 0[0m
+
+[1m[36m  ══ BFS from Main Gate  (queue-based, level by level) ══[0m
+
+  [32mvisit [0m[1mMain Gate         [0m[2mlevel 0   queue: [Canteen, Lab Complex, Parking][0m
+  [32mvisit [0m[1mCanteen           [0m[2mlevel 1   queue: [Lab Complex, Parking, Library, Hostel, Mess][0m
+  [32mvisit [0m[1mLab Complex       [0m[2mlevel 1   queue: [Parking, Library, Hostel, Mess, Admin Block, Innovation Hub][0m
+  [32mvisit [0m[1mParking           [0m[2mlevel 1   queue: [Library, Hostel, Mess, Admin Block, Innovation Hub, Medical Centre][0m
+  [32mvisit [0m[1mLibrary           [0m[2mlevel 2   queue: [Hostel, Mess, Admin Block, Innovation Hub, Medical Centre][0m
+  [32mvisit [0m[1mHostel            [0m[2mlevel 2   queue: [Mess, Admin Block, Innovation Hub, Medical Centre, Sports Ground][0m
+  [32mvisit [0m[1mMess              [0m[2mlevel 2   queue: [Admin Block, Innovation Hub, Medical Centre, Sports Ground][0m
+  [32mvisit [0m[1mAdmin Block       [0m[2mlevel 2   queue: [Innovation Hub, Medical Centre, Sports Ground, Auditorium][0m
+  [32mvisit [0m[1mInnovation Hub    [0m[2mlevel 2   queue: [Medical Centre, Sports Ground, Auditorium][0m
+  [32mvisit [0m[1mMedical Centre    [0m[2mlevel 2   queue: [Sports Ground, Auditorium][0m
+  [32mvisit [0m[1mSports Ground     [0m[2mlevel 3   queue: [Auditorium][0m
+  [32mvisit [0m[1mAuditorium        [0m[2mlevel 3   queue: [][0m
+
+  [1mTraversal order: [0mMain Gate → Canteen → Lab Complex → Parking → Library → Hostel → Mess → Admin Block → Innovation Hub → Medical Centre → Sports Ground → Auditorium
+
+  [1mWalking-distance rings (hops from Main Gate):[0m
+    ring 0: Main Gate
+    ring 1: Canteen, Lab Complex, Parking
+    ring 2: Library, Hostel, Mess, Admin Block, Innovation Hub, Medical Centre
+    ring 3: Sports Ground, Auditorium
+
+[1m[36m  ══ DFS from Main Gate  (recursive, shown as a tree) ══[0m
+
+  [1mMain Gate[0m
+     └─ [1mCanteen[0m
+        └─ [1mLibrary[0m
+           └─ [1mAdmin Block[0m
+              └─ [1mLab Complex[0m
+                 └─ [1mInnovation Hub[0m
+              └─ [1mAuditorium[0m
+                 └─ [1mSports Ground[0m
+                    └─ [1mMess[0m
+                       └─ [1mHostel[0m
+     └─ [1mParking[0m
+        └─ [1mMedical Centre[0m
+
+  [1mRecursive order : [0mMain Gate → Canteen → Library → Admin Block → Lab Complex → Innovation Hub → Auditorium → Sports Ground → Mess → Hostel → Parking → Medical Centre
+  [1mIterative order : [0mMain Gate → Canteen → Library → Admin Block → Lab Complex → Innovation Hub → Auditorium → Sports Ground → Mess → Hostel → Parking → Medical Centre
+  [32m✔ Both versions give the same order (stack == recursion)[0m
+
+[1m[36m  ══ ROUTE: Main Gate  →  Sports Ground ══[0m
+
+  [1m[32m★ SHORTEST DISTANCE  (Dijkstra + min-heap)[0m
+     Main Gate → Canteen → Mess → Sports Ground
+     [2m480 m  |  3 hop(s)  |  walk ≈ 6.0 min[0m
+
+  [1m[36m◆ FEWEST HOPS  (BFS)[0m
+     Main Gate → Canteen → Hostel → Sports Ground
+     [2m620 m  |  3 hop(s)  |  walk ≈ 7.8 min[0m
+
+  [1m[33m◇ FIRST ROUTE FOUND  (DFS - not optimal!)[0m
+     Main Gate → Canteen → Library → Admin Block → Auditorium → Sports Ground
+     [2m680 m  |  5 hop(s)  |  walk ≈ 8.5 min[0m
+
+  [1m[35mALL simple routes (backtracking): 16 found[0m
+     #1    480 m  [2mMain Gate → Canteen → Mess → Sports Ground[0m
+     #2    600 m  [2mMain Gate → Canteen → Mess → Hostel → Sports Ground[0m
+     #3    620 m  [2mMain Gate → Canteen → Hostel → Sports Ground[0m
+     #4    620 m  [2mMain Gate → Canteen → Hostel → Mess → Sports Ground[0m
+     #5    630 m  [2mMain Gate → Lab Complex → Admin Block → Auditorium → Sports Ground[0m
+     [2m... and 11 more[0m
+
+  [1mTurn-by-turn (shortest route):[0m
+     1. Walk 150 m from Main Gate to [1mCanteen[0m
+     2. Walk 170 m from Canteen to [1mMess[0m
+     3. Walk 160 m from Mess to [1mSports Ground[0m
+     [32m🏁 Arrived at Sports Ground[0m
+
+[1m[36m  ══ TRIP PLANNER  (Held–Karp bitmask DP) ══[0m
+
+  [1mVisit order: [0mMain Gate → Medical Centre → Hostel → Sports Ground → Library → Innovation Hub → Main Gate
+
+   Leg 1: Main Gate → Parking → Medical Centre[2m  (180 m)[0m
+   Leg 2: Medical Centre → Parking → Main Gate → Canteen → Mess → Hostel[2m  (560 m)[0m
+   Leg 3: Hostel → Sports Ground[2m  (220 m)[0m
+   Leg 4: Sports Ground → Auditorium → Admin Block → Library[2m  (410 m)[0m
+   Leg 5: Library → Innovation Hub[2m  (130 m)[0m
+   Leg 6: Innovation Hub → Lab Complex → Main Gate[2m  (300 m)[0m
+
+  [1m[32mTotal: 1800 m  (walk ≈ 22.5 min)[0m
+  [36mYou'd walk 2140 m in the order you typed. Optimised route saves 340 m (15%).[0m
+
+[1m[36m  ══ NEAREST "Food" FROM Library ══[0m
+
+   1. [1mCanteen[0m  120 m  (≈ 1.5 min)
+      [2mLibrary → Canteen[0m
+   2. [1mMess[0m  290 m  (≈ 3.6 min)
+      [2mLibrary → Canteen → Mess[0m
+
+[1m[36m  ══ CAMPUS ANALYTICS ══[0m
+
+  [1mLocations: [0m12   [1mPaths: [0m16   [1mBlocked: [0m0
+  [1mDensity: [0m0.24   [1mAvg degree: [0m2.67
+  [1mBusiest hub: [0mCanteen (4 paths)
+  [1mConnected components: [0m1  [32m✔ whole campus is connected[0m
+  [1mIndependent cycles (loops): [0m5  (graph contains cycles)
+
+  [1m[31mCritical paths (bridges): closing any of these disconnects part of campus[0m
+     ✖ Parking — Medical Centre[2m  (100 m)[0m
+     ✖ Main Gate — Parking[2m  (80 m)[0m
+  [1m[31mCritical locations (articulation points):[0m
+     ⚠ Main Gate
+     ⚠ Parking
+
+  [1m[34mMinimum spanning tree (Kruskal) - cheapest set of paths keeping everything connected[0m
+     Hostel — Mess[2m  (60 m)[0m
+     Main Gate — Parking[2m  (80 m)[0m
+     Admin Block — Library[2m  (90 m)[0m
+     Lab Complex — Innovation Hub[2m  (100 m)[0m
+     Medical Centre — Parking[2m  (100 m)[0m
+     Admin Block — Lab Complex[2m  (110 m)[0m
+     Library — Canteen[2m  (120 m)[0m
+     Admin Block — Auditorium[2m  (140 m)[0m
+     Main Gate — Canteen[2m  (150 m)[0m
+     Sports Ground — Mess[2m  (160 m)[0m
+     Canteen — Mess[2m  (170 m)[0m
+     [1mMST length: 1280 m[0m out of 2260 m total (980 m is redundant, but useful for shortcuts)
+
+[2m  ─────────────────────────────────────────────────────────────[0m
+  [2mLocations: 12   Paths: 16   Blocked: 0   Animation: off[0m
+
+   [1m 1[0m  Add location            [1m 2[0m  Add / update path
+   [1m 3[0m  Display graph           [1m 4[0m  Matrix + all-pairs table
+   [1m 5[0m  BFS                     [1m 6[0m  DFS
+   [1m 7[0m  Find path (A → B)       [1m 8[0m  Multi-stop trip planner
+   [1m 9[0m  Nearest facility        [1m10[0m  Block / unblock path
+   [1m11[0m  Remove location / path  [1m12[0m  Campus analytics
+   [1m13[0m  Save / Load file        [1m14[0m  Export Graphviz (.dot)
+   [1m15[0m  Auto demo               [1m16[0m  Reset to default campus
+   [1m17[0m  Toggle animation        [1m 0[0m  Exit
+[2m  (type a location by name, part of a name, or its [id])[0m
+
+  ➤ Choose: 
+  Safe travels! 👋
+

@@ -1,0 +1,26 @@
+# Compiled objects, archives, and binaries
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.exe
+*.out
+campus_cli
+campus_server
+test_core
+
+# Build directories
+build/
+build_cmake/
+cmake-build-*/
+
+# User runtime data and exports
+data/
+*.dot
+
+# Editor / OS files
+.vscode/
+.DS_Store
+Thumbs.db
